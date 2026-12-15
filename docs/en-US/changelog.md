@@ -2,6 +2,55 @@
 
 This page records the version update history of SmartTable.
 
+## v1.6.12 (2026-12-12)
+
+This release focuses on **undo/redo**, **edit-once field locking**, **attachment paste upload & clipboard deduplication**, **system-level operation audit logs**, **import prompts & creating select options**, and **multi-view configuration persistence**, along with stability fixes around **permission and route initialization**, **workflow node IDs**, **formula fields**, and **image cells**.
+
+### ✨ New Features & Improvements
+
+#### ↩️ Undo / Redo ⭐
+
+- ⭐ **Undo / Redo**: Added undo/redo buttons for table and document editing
+
+#### 🔒 Field Edit Locking
+
+- **Edit-Once Configuration**: Added a field-level "can be edited only once" setting; the frontend locks the input and the backend enforces validation to prevent bypassing
+
+#### 📎 Attachments & Clipboard
+
+- **Attachment Paste Upload**: Supports pasting attachments from the clipboard and optimizes attachment count validation
+- **Clipboard Content Deduplication**: Extracted clipboard file handling logic and deduplicates content to avoid adding the same item repeatedly
+
+#### 📜 Operation Audit Logs
+
+- **System-Level Operation Auditing**: Added system-level operation audit logging, recording key operation context with admin-side querying support
+
+#### 📥 Import Experience Enhancements
+
+- **Match Rate & Duplicate-Mapping Prompts**: Shows field match rates and duplicate-mapping warnings during import to help confirm column mappings
+
+#### 🎯 Select Options & View Experience
+
+- **Create Options While Filling**: Single- and multi-select fields now allow adding new options directly while entering records
+- **Multi-View Configuration Persistence**: Calendar, gallery, Gantt, and kanban views persist their configurations and integrate with the filter toolbar
+
+### 🐛 Bug Fixes
+
+- Fixed formula fields showing an error object instead of `[object Object]`
+- Fixed not entering the workspace and generating a default table after creating a Base
+- Fixed new tables inheriting filters, sorting, and grouping from old views
+- Fixed overlays lingering after dialogs/drawers were closed, affecting consecutive operations
+- Fixed unclear identifiers for email logs and statistics components causing page mix-ups on route changes
+- Fixed direct workflow routes not initializing the Base and member permissions
+- Fixed the user-creation dialog not closing and duplicate submissions
+- Fixed stale member permissions when entering a Base by refreshing roles
+- Fixed operation-log filter parameters not being passed correctly
+- Fixed user-search LIKE escaping that caused underscore matching to fail
+- Fixed unstable workflow node IDs and invalid template references, and prevented reusing IDs occupied by other workflows
+- Fixed open API record operators using app IDs and causing foreign-key conflicts
+- Optimized image cells to load thumbnails first and use the original image in preview
+- Fixed falsy default values being swallowed by the `or` fallback when creating fields
+
 ## v1.6.11 (2026-11-15)
 
 This release focuses on **signature fields**, **drag-to-select real-time statistics**, and **sequential import & multilingual support**, along with a batch of **import improvements** and **stability fixes** around relation fields, timezone handling, and migrations. It adds signature fields supporting handwritten and typed signatures, live sum/average statistics when drag-selecting cells in the table view, and a sequential import mode; Excel-based table creation now infers precision for number, currency, and percentage fields from column data; and it fixes issues around relation-field display, re-importing bidirectional relation exports, rollback on failed edits, timezone offsets, and Alembic multi-version / multi-head migration detection.

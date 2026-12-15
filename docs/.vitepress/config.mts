@@ -362,6 +362,11 @@ export default defineConfig({
           text: '在 GitHub 上编辑此页'
         },
 
+        footer: {
+          message: '<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">ICP 备案</a>',
+          copyright: 'Copyright © 2026 SmartTable Team'
+        },
+
         returnToTopLabel: '返回顶部',
         sidebarMenuLabel: '菜单',
         darkModeSwitchLabel: '主题',

@@ -112,6 +112,10 @@
   border-top: 1px solid var(--vp-c-divider);
 }
 
+html[lang="zh-CN"] .VPFooter.has-sidebar {
+  display: block;
+}
+
 /* Mermaid 流程图 */
 .mermaid-block {
   margin: 16px 0;
